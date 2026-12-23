@@ -76,9 +76,10 @@
     function addProgress(parent, activity) {
       var value = progress(activity);
       if (value === null) {
-        addLine(parent, elapsed(activity), true);
-        var elapsedNode = parent.querySelector(".discord-line:last-child");
-        if (elapsedNode) elapsedNode.classList.add("discord-elapsed");
+        var time = elapsed(activity);
+        if (!time) return;
+        addLine(parent, time, true);
+        if (parent.lastElementChild) parent.lastElementChild.classList.add("discord-elapsed");
         return;
       }
       var bar = document.createElement("span");
